@@ -1,4 +1,4 @@
-/**
+/*
 * @license Apache-2.0
 *
 * Copyright (c) 2026 The Stdlib Authors.
@@ -16,12 +16,26 @@
 * limitations under the License.
 */
 
-'use strict';
+// TypeScript Version: 4.1
+
+/// <reference types="https://cdn.jsdelivr.net/gh/stdlib-js/types@main/index.d.ts"/>
+
+import { typedndarray, ndarray } from '@stdlib/types/ndarray';
 
 /**
-* BLAS level 2 routine to perform the symmetric rank 1 operation `A = alpha*x*x^T + A`.
+* Performs the symmetric rank 1 operation `A = alpha*x*x^T + A`, where `alpha` is a scalar, `x` is a one-dimensional ndarray, and `A` is an `N` by `N` symmetric matrix.
 *
-* @module @stdlib/blas-base-ndarray-gsyr
+* ## Notes
+*
+* -   The function expects the following ndarrays:
+*
+*     -   a one-dimensional input ndarray corresponding to `x`.
+*     -   a two-dimensional input ndarray corresponding to `A`.
+*     -   a zero-dimensional ndarray specifying whether the upper or lower triangular part of the symmetric matrix `A` should be referenced.
+*     -   a zero-dimensional ndarray containing a scalar constant corresponding to `alpha`.
+*
+* @param arrays - array-like object containing ndarrays
+* @returns output ndarray
 *
 * @example
 * var matrix = require( '@stdlib/ndarray-matrix-ctor' );
@@ -29,7 +43,6 @@
 * var Int32Tensor0D = require( '@stdlib/ndarray-tensor0d-int32' );
 * var GenericTensor0D = require( '@stdlib/ndarray-tensor0d-generic' );
 * var resolveEnum = require( '@stdlib/blas-base-matrix-triangle-resolve-enum' );
-* var gsyr = require( '@stdlib/blas-base-ndarray-gsyr' );
 *
 * var x = vector( [ 1.0, 2.0, 3.0 ], 'generic' );
 * var A = matrix( [ [ 1.0, 2.0, 3.0 ], [ 2.0, 1.0, 2.0 ], [ 3.0, 2.0, 1.0 ] ], 'generic' );
@@ -43,12 +56,9 @@
 * var bool = ( y === A );
 * // returns true
 */
-
-// MODULES //
-
-var main = require( './main.js' );
+declare function gsyr<T extends typedndarray<number> = typedndarray<number>>( arrays: [ typedndarray<number>, T, ndarray, typedndarray<number> ] ): T;
 
 
 // EXPORTS //
 
-module.exports = main;
+export = gsyr;
